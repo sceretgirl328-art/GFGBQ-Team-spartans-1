@@ -33,14 +33,28 @@ function openAssessment(questions, modalId, containerId, calculateBtnId, targetF
     questions.forEach((q, i) => {
         const div = document.createElement('div');
         div.className = 'question';
-        div.innerHTML = `
-            <p><strong>${i + 1}. ${q.q}</strong></p>
-            ${q.options.map(opt => {
-                const value = opt.match(/\((\d+)\)/)[1];
-                const text = opt.split(' (')[0];
-                return `<label><input type="radio" name="q\( {i}" value=" \){value}"> ${text}</label>`;
-            }).join('')}
-        `;
+
+        const p = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = `${i + 1}. ${q.q}`;
+        p.appendChild(strong);
+        div.appendChild(p);
+
+        q.options.forEach(opt => {
+            const value = opt.match(/\((\d+)\)/)[1];
+            const text = opt.split(' (')[0];
+
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = `q${i}`;
+            input.value = value;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(` ${text}`));
+            div.appendChild(label);
+        });
+
         container.appendChild(div);
     });
     
