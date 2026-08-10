@@ -30,19 +30,16 @@ function openAssessment(questions, modalId, containerId, calculateBtnId, targetF
     container.innerHTML = '';
     
     // Render questions
-    questions.forEach((q, i) => {
-        const div = document.createElement('div');
-        div.className = 'question';
-        div.innerHTML = `
+    container.innerHTML = questions.map((q, i) => `
+        <div class="question">
             <p><strong>${i + 1}. ${q.q}</strong></p>
             ${q.options.map(opt => {
                 const value = opt.match(/\((\d+)\)/)[1];
                 const text = opt.split(' (')[0];
-                return `<label><input type="radio" name="q\( {i}" value=" \){value}"> ${text}</label>`;
+                return `<label><input type="radio" name="q${i}" value="${value}"> ${text}</label>`;
             }).join('')}
-        `;
-        container.appendChild(div);
-    });
+        </div>
+    `).join('');
     
     // Remove previous listener to avoid duplicates
     const calculateBtn = document.getElementById(calculateBtnId);
