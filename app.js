@@ -30,13 +30,14 @@ function openAssessment(questions, modalId, containerId, calculateBtnId, targetF
     container.innerHTML = '';
     
     // Render questions
+    const valueRegex = /\((\d+)\)/;
     questions.forEach((q, i) => {
         const div = document.createElement('div');
         div.className = 'question';
         div.innerHTML = `
             <p><strong>${i + 1}. ${q.q}</strong></p>
             ${q.options.map(opt => {
-                const value = opt.match(/\((\d+)\)/)[1];
+                const value = opt.match(valueRegex)[1];
                 const text = opt.split(' (')[0];
                 return `<label><input type="radio" name="q\( {i}" value=" \){value}"> ${text}</label>`;
             }).join('')}
