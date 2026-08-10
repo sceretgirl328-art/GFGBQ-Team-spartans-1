@@ -137,11 +137,11 @@ def get_recommendations(risk_prob):
     Recommendations are stratified by risk level.
     """
     if risk_prob < 0.2:
-        return "Low estimated risk of early Alagille syndrome. Recommend maintaining a balanced diet rich in vitamins, regular physical activity, and annual pediatric check-ups to monitor growth and liver function."
+        return "Low estimated early risk. Maintain balanced nutrition rich in fat-soluble vitamins (A, D, E, K), regular physical activity, adequate sleep, and routine pediatric monitoring of growth and liver function."
     elif risk_prob < 0.5:
-        return "Moderate estimated risk. Suggest consulting a pediatric gastroenterologist for liver enzyme monitoring (e.g., bilirubin, GGT trends) and genetic counseling if family history indicates potential inheritance. Improve lifestyle factors such as sleep hygiene and nutrition to mitigate potential exacerbations."
+        return "Moderate estimated risk. Recommend consultation with a pediatric gastroenterologist for serial liver enzyme and bilirubin monitoring. Consider genetic counseling if family history is positive. Optimize lifestyle: ensure high-calorie nutrition, vitamin supplementation, and stress reduction techniques."
     else:
-        return "High estimated risk. Advise immediate evaluation by a specialist, including genetic testing for JAG1/NOTCH2 mutations, echocardiography for cardiac anomalies, and spinal imaging if skeletal concerns arise. Preventive measures include vitamin supplementation for malabsorption and stress management techniques."
+        return "High estimated early risk. Urgent specialist evaluation advised, including genetic testing (JAG1/NOTCH2), echocardiography for cardiac involvement, spinal imaging for vertebral anomalies, and ophthalmologic exam. Preventive measures: fat-soluble vitamin supplementation, potential pruritus management, nutritional support for malabsorption, and avoidance of contact sports if vascular concerns arise."
 
 # Main execution block
 if __name__ == '__main__':
