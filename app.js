@@ -125,12 +125,15 @@ document.getElementById('riskForm').addEventListener('submit', function(e) {
     
     document.getElementById('riskScore').innerHTML = `
         <h3>Estimated Early Risk Probability:</h3>
-        <div style="font-size: 2.5rem; font-weight: bold; color: #166534;">${(riskProb * 100).toFixed(1)}%</div>
+        <div id="riskScoreValue" style="font-size: 2.5rem; font-weight: bold; color: #166534;"></div>
     `;
+    document.getElementById('riskScoreValue').textContent = `${(riskProb * 100).toFixed(1)}%`;
+
     document.getElementById('recommendations').innerHTML = `
         <strong>Preventive Recommendations:</strong>
-        <p style="margin-top: 10px; line-height: 1.6;">${recs}</p>
+        <p id="recommendationsValue" style="margin-top: 10px; line-height: 1.6;"></p>
     `;
+    document.getElementById('recommendationsValue').textContent = recs;
     document.getElementById('results').style.display = 'block';
     document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
 });
