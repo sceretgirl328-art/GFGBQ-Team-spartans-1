@@ -38,7 +38,7 @@ function openAssessment(questions, modalId, containerId, calculateBtnId, targetF
             ${q.options.map(opt => {
                 const value = opt.match(/\((\d+)\)/)[1];
                 const text = opt.split(' (')[0];
-                return `<label><input type="radio" name="q\( {i}" value=" \){value}"> ${text}</label>`;
+                return `<label><input type="radio" name="q${i}" value="${value}"> ${text}</label>`;
             }).join('')}
         `;
         container.appendChild(div);
