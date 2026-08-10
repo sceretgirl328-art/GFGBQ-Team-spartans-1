@@ -108,7 +108,7 @@ def load_model():
     """
     input_size = 9  # Fixed number of input features
     model = RiskDetector(input_size)
-    model.load_state_dict(torch.load('alagille_risk_model.pth'))
+    model.load_state_dict(torch.load('alagille_risk_model.pth', weights_only=True))
     model.eval()
     scaler = StandardScaler()
     scaler.mean_ = np.load('scaler_mean.npy')
