@@ -50,16 +50,15 @@ function openAssessment(questions, modalId, containerId, calculateBtnId, targetF
     document.getElementById(calculateBtnId).onclick = () => {
         let total = 0;
         const maxPerQuestion = 4;
-        let allAnswered = true;
+        const formContainer = document.getElementById(containerId);
+        const checkedInputs = formContainer.querySelectorAll('input:checked');
+        let allAnswered = checkedInputs.length === questions.length;
         
-        questions.forEach((_, i) => {
-            const selected = document.querySelector(`input[name="q${i}"]:checked`);
-            if (selected) {
-                total += parseInt(selected.value);
-            } else {
-                allAnswered = false;
-            }
-        });
+        if (allAnswered) {
+            checkedInputs.forEach(input => {
+                total += parseInt(input.value);
+            });
+        }
         
         if (!allAnswered) {
             alert("Please answer all questions before calculating.");

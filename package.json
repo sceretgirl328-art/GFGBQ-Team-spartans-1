@@ -1,0 +1,24 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "Repository for spartans-1 - Vibe Coding Hackathon Team Name - Spartans  Project Name - Lucid Trace About the Project Lucid Trace is an early-detection support system designed to identify silent and rare diseases by tracing subtle, often ignored symptoms that individually appear harmless but collectively signal serious conditions. The project demonstrates this approach using **Alagille Syndrome**, a rare genetic disorder affecting the liver, heart, and other organs, which is frequently underdiagnosed due to variable symptom severity. ## 🎯 Problem Addressed - Silent diseases are often missed in early stages   - Symptoms are treated in isolation rather than as patterns   - Late detection leads to irreversible damage   Lucid Trace focuses on **pattern-based symptom analysis** rather than diagnosis. licid trace help in assessment of assisting symptoms",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sceretgirl328-art/GFGBQ-Team-spartans-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sceretgirl328-art/GFGBQ-Team-spartans-1/issues"
+  },
+  "homepage": "https://github.com/sceretgirl328-art/GFGBQ-Team-spartans-1#readme",
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}
