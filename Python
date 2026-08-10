@@ -115,6 +115,10 @@ def load_model():
     scaler.scale_ = np.load('scaler_scale.npy')
     return model, scaler
 
+# Cache for the loaded model and scaler
+_cached_model = None
+_cached_scaler = None
+
 # Predict risk probability for user-provided data
 def predict_risk(user_data):
     """
@@ -122,12 +126,15 @@ def predict_risk(user_data):
     user_data: Dictionary with keys matching feature names.
     Returns: Float probability (0 to 1).
     """
-    model, scaler = load_model()
+    global _cached_model, _cached_scaler
+    if _cached_model is None or _cached_scaler is None:
+        _cached_model, _cached_scaler = load_model()
+
     user_df = pd.DataFrame([user_data])
-    user_scaled = scaler.transform(user_df)
+    user_scaled = _cached_scaler.transform(user_df)
     user_tensor = torch.FloatTensor(user_scaled)
     with torch.no_grad():
-        risk_prob = model(user_tensor).item()
+        risk_prob = _cached_model(user_tensor).item()
     return risk_prob
 
 # Generate preventive recommendations based on risk score
