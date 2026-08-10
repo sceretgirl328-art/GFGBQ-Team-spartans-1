@@ -74,7 +74,11 @@
                 parseInt(document.getElementById('growth').value) +
                 parseInt(document.getElementById('xanthomas').value);
             
-            document.getElementById('featureCount').innerHTML = `<strong>Number of hallmark features selected: ${count}/5</strong>`;
+            const featureCountEl = document.getElementById('featureCount');
+            featureCountEl.textContent = '';
+            const strongEl = document.createElement('strong');
+            strongEl.textContent = `Number of hallmark features selected: ${count}/5`;
+            featureCountEl.appendChild(strongEl);
             
             let explanation = '';
             if (count >= 3) {
